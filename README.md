@@ -13,13 +13,16 @@ of arbitrary shell execution.
 
 This directory is also a DSH bundle. `lib/index.js` registers the
 `irondesk` model tool and bridges each call to the Rust JSONL binary
-without invoking a shell. Build the binary first, then install/link this
-package into the active DSH profile:
+without invoking a shell. On Windows, package installation automatically
+runs `cargo build --release` when the binary is missing:
 
 ```powershell
-cargo build --release
 npm install
 ```
+
+Automatic build requires Rust/Cargo to be installed and available on `PATH`.
+For deployment without Rust, publish a package containing
+`bin/irondesk.exe`, or set `IRONDESK_BIN` to an existing executable.
 
 Set `IRONDESK_BIN` if the executable is outside this package.
 The bundle manifest is [cordis.patch.yml](cordis.patch.yml), and the tool
