@@ -252,8 +252,10 @@ mod platform {
     pub fn launch(args: &Value) -> Result<Value, PluginError> {
         let command = arg_str(args, "command")?;
         let mut cmd = wide(&command);
-        let mut si = windows::Win32::System::Threading::STARTUPINFOW::default();
-        si.cb = std::mem::size_of::<windows::Win32::System::Threading::STARTUPINFOW>() as u32;
+        let si = windows::Win32::System::Threading::STARTUPINFOW {
+            cb: std::mem::size_of::<windows::Win32::System::Threading::STARTUPINFOW>() as u32,
+            ..Default::default()
+        };
         let mut pi = windows::Win32::System::Threading::PROCESS_INFORMATION::default();
         unsafe {
             CreateProcessW(
