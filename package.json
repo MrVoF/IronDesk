@@ -1,0 +1,12 @@
+{
+  "name": "dsh-plugin-irondesk",
+  "version": "0.1.0",
+  "description": "IronDesk: DeepSeek Harness tool bridge for a Rust windows-rs Windows control plugin",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": ["lib/", "cordis.patch.yml", "package.json", "README.md", "Cargo.toml", "src/"],
+  "keywords": ["deepseek-harness", "dsh-plugin", "irondesk", "windows", "rust", "windows-rs"],
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dsh": { "bundle": { "patch": ["./cordis.patch.yml"] } }
+}

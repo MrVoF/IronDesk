@@ -1,0 +1,7 @@
+# Registers IronDesk, the Rust Windows control bridge, in the DSH desktop profile.
+- insert:
+    - id: dsh-plugin-irondesk
+      name: dsh-plugin-irondesk
+      config:
+        binaryPath: ""
+        timeoutMs: 20000
