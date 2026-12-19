@@ -7,7 +7,7 @@ implemented in Rust with [`microsoft/windows-rs`](https://github.com/microsoft/w
 It uses an explicit JSONL protocol and an allowlisted DSH tool bridge instead
 of arbitrary shell execution.
 
-> Replace `YOUR-ORG/irondesk` in this badge after creating the GitHub repository.
+> Update the badge URL if the repository is moved to another GitHub organization.
 
 ## DSH plugin wrapper
 
@@ -35,14 +35,14 @@ bridge is [lib/index.js](lib/index.js).
 * `cordis.patch.yml` — DSH bundle manifest.
 * `.github/workflows/ci.yml` — Windows Rust and Node.js CI.
 
-## Запуск
+## Running the controller
 
 ```powershell
 cargo build --release
 '{"id":1,"command":"capabilities"}' | .\target\release\irondesk.exe
 ```
 
-Каждая строка stdin — JSON-запрос, каждая строка stdout — JSON-ответ:
+Each line on stdin is a JSON request, and each line on stdout is a JSON response:
 
 ```json
 {"id":1,"command":"list_windows"}
@@ -50,22 +50,22 @@ cargo build --release
 {"id":3,"command":"send_keys","args":{"virtual_keys":[65]}}
 ```
 
-## Команды
+## Commands
 
 `capabilities`, `system_info`, `list_windows`, `foreground_window`, `launch`, `kill_process`, `send_keys`, `mouse_move`, `mouse_click`, `clipboard_get`, `set_foreground_window`.
 
 The command list is also returned by `capabilities` at runtime.
 
-Процесс не исполняет произвольный shell-код. Опасные операции (`kill_process`, ввод, запуск процесса) доступны только отдельными явно названными командами. `clipboard_get`, реестр и скриншоты пока возвращают явный `unsupported`: они зарезервированы до добавления policy/permission слоя, корректного владения буфером и кодировщика изображений.
+The process never executes arbitrary shell code. Dangerous operations (`kill_process`, input, and process launch) are exposed only through explicitly named commands. `clipboard_get`, registry access, and screenshots currently return an explicit `unsupported` response; they are reserved until a policy/permission layer, correct clipboard ownership, and an image encoder are implemented.
 
-## Архитектура и расширение
+## Architecture and extension
 
-* `Request`/`Response` — стабильный JSONL транспорт, пригодный для DSH/Cordis bridge или stdio-hosted plugin.
-* `platform` изолирует Windows API и оставляет диагностический fallback на других ОС.
-* Новые возможности windows-rs следует добавлять отдельными командами с валидацией аргументов и capability discovery.
-* Для production рекомендуется запускать процесс с отдельным Windows token/job object, allowlist команд и audit log.
+* `Request`/`Response` provide a stable JSONL transport suitable for a DSH/Cordis bridge or a stdio-hosted plugin.
+* `platform` isolates the Windows API and provides a diagnostic fallback on other operating systems.
+* Add new windows-rs capabilities as separate commands with argument validation and capability discovery.
+* For production, run the process with a separate Windows token/job object, an allowlisted command set, and an audit log.
 
-Библиотека `windows` подключена с модулями Foundation, GDI, Registry, Threading, ToolHelp, Shell, Accessibility, Input и WindowsAndMessaging, чтобы расширять покрытие API без смены транспорта.
+The `windows` crate is configured with the Foundation, GDI, Registry, Threading, ToolHelp, Shell, Accessibility, Input, and WindowsAndMessaging modules so API coverage can be extended without changing the transport.
 
 ## License
 
